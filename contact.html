@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinevibe - Contact</title>
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">Cinevibe</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="watchlist.html">Watchlist</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="contact-container">
+      <h2>Send Us A Message</h2>
+
+      <form
+        class="contact-form"
+        onsubmit="
+          event.preventDefault();
+          alert('Message dispatched!');
+        "
+      >
+        <input type="text" placeholder="Your Name" required />
+
+        <input type="email" placeholder="Your Email Address" required />
+
+        <textarea
+          rows="5"
+          placeholder="Enter your query details..."
+          required
+        ></textarea>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </main>
+  </body>
+</html>

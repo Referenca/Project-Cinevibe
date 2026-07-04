@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+body {
+  background-color: #0f1014;
+  color: #ffffff;
+  padding-top: 100px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: #1a1c24;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00e5ff;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00e5ff;
+}
+.burger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+.burger span {
+  width: 25px;
+  height: 3px;
+  background-color: #ffffff;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Dynamic CSS Movie Grid View columns layout */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 0 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.movie-card {
+  background-color: #1a1c24;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 15px;
+  transition: transform 0.3s ease; /* Required animation/transition standard */
+}
+.movie-card:hover {
+  transform: scale(1.05); /* Card pop-out scale on hover */
+}
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.movie-card h3 {
+  margin: 15px 10px;
+  font-size: 1.1rem;
+}
+.btn {
+  background-color: #00e5ff;
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Breakpoints standard matches responsive rules */
+@media (max-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+  .nav-links {
+    position: fixed;
+    right: -100%;
+    top: 75px;
+    background-color: #1a1c24;
+    width: 200px;
+    height: 100vh;
+    flex-direction: column;
+    padding: 40px 20px;
+    transition: right 0.3s;
+  }
+  .nav-links.active {
+    right: 0;
+  }
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 320px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+}
